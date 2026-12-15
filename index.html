@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人簡歷 | Single Page Portfolio</title>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --accent:#2563eb; --soft:#eff6ff; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+    .nav { max-width:960px; margin:0 auto; padding:.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:1rem; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-weight:500; transition:color .2s; }
+    .nav-links a:hover { color:var(--accent); }
+    main { max-width:960px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.75rem; margin-bottom:1.75rem; }
+    h2 { font-size:1.35rem; margin-bottom:1rem; padding-bottom:.4rem; border-bottom:2px solid var(--soft); }
+    .hero { display:flex; align-items:center; gap:1.5rem; }
+    .avatar { width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid var(--soft); flex-shrink:0; }
+    .contact-links { margin-top:.6rem; display:flex; flex-wrap:wrap; gap:.75rem; font-size:.92rem; }
+    .contact-links a { color:var(--accent); text-decoration:none; }
+    .skills-grid, .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .skill-item, .card { background:var(--surface); padding:1rem; border-radius:12px; border:1px solid var(--border); transition:transform .2s, box-shadow .2s; }
+    .skill-item:hover, .card:hover { transform:translateY(-4px); box-shadow:0 10px 22px rgba(15,23,42,.09); }
+    .bar-bg { height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:.5rem; }
+    .bar-fill { height:100%; background:var(--accent); border-radius:999px; }
+    .timeline { border-left:3px solid var(--accent); padding-left:1.25rem; display:flex; flex-direction:column; gap:1.1rem; }
+    .period { font-size:.85rem; color:var(--accent); font-weight:600; }
+    .role { font-size:.85rem; color:var(--muted); margin:.35rem 0 .6rem; }
+    @media (max-width:600px) {
+      .nav, .hero { flex-direction:column; text-align:center; }
+      .skills-grid, .projects-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <strong>Ivanka Tsui</strong>
+      <ul class="nav-links">
+        <li><a href="#about">個人資訊</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#timeline">經歷</a></li>
+        <li><a href="#projects">作品集</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="about" class="hero">
+      <img class="avatar" src="https://placehold.co/150x150" alt="個人頭像示意圖" />
+      <div>
+        <h1>Ivanka Tsui</h1>
+        <p>大一學生，熱衷於程式開發、資訊安全與跨領域專題實作。</p>
+        <div class="contact-links">
+          <a href="mailto:ivanka@example.com">ivanka@example.com</a>
+          <a href="https://github.com/你的帳號" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <h2>技能展示</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><div>Java 物件導向程式設計</div><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div>Linux 指令與網路封包分析</div><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div></div>
+        <div class="skill-item"><div>HTML / CSS 響應式網頁與 Git</div><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div></div>
+      </div>
+    </section>
+    <section id="timeline">
+      <h2>工作／學習經歷時間軸</h2>
+      <div class="timeline">
+        <div class="timeline-item"><div class="period">國中時期</div><h3>資訊與基礎邏輯探索</h3><p>培養問題拆解能力並參與校內學藝與團隊活動。</p></div>
+        <div class="timeline-item"><div class="period">高中時期</div><h3>跨領域專題與報告實作</h3><p>負責資料整理、簡報視覺設計與上台發表。</p></div>
+        <div class="timeline-item"><div class="period">大一時期</div><h3>程式設計、資安導論與生醫專題實作</h3><p>完成多項 Java 臨床系統練習、Wireshark 封包分析與奈米銀實驗專題。</p></div>
+      </div>
+    </section>
+    <section id="projects">
+      <h2>專案作品集展示</h2>
+      <div class="projects-grid">
+        <article class="card"><h3>臨床病患與用藥追蹤系統（Java）</h3><div class="role">角色分工：獨立開發</div><p>運用介面與多型實作病患與藥物資料管理及風險評估。</p></article>
+        <article class="card"><h3>HTTP 封包與資安事件分析</h3><div class="role">角色分工：封包擷取與報告撰寫</div><p>使用 Wireshark 分析 GET/POST 與 Cookie 標頭並規劃醫療資安架構。</p></article>
+        <article class="card"><h3>銀鏡反應與奈米銀合成專題</h3><div class="role">角色分工：實驗設計與口頭簡報</div><p>設計葡萄糖與 PVP 合成流程並製作雙語簡報呈現。</p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
